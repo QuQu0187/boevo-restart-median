@@ -1,0 +1,8 @@
+*.pkl
+*.pt
+*.npy
+gb1_full*.csv
+trpb_full.csv
+phoq_full.csv
+.ipynb_checkpoints/
+__pycache__/

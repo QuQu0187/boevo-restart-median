@@ -1,0 +1,5 @@
+landscape,n_variants,n_local_maxima,n_local_maxima_top10pct,frac_below_5pct_max
+"GB1 (160k, measured+imputed)",160000,30,20,0.96241875
+"GB1 (149k, measured only)",149361,182,37,0.9581149028193438
+TrpB,159129,800,754,0.9214662317993577
+PhoQ,140517,706,631,0.9602966189144374
