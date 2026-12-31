@@ -28,7 +28,7 @@ Nothing else in the algorithm changes. The experiment reported in Section 4.1 un
 | Path | Contents |
 |---|---|
 | `notebooks/` | Jupyter notebooks for the experiments. Each writes its summary table into `results/`. |
-| `scripts/` | Standalone scripts for the frequency control, the restart-interval sweep and the NK peak-height census. `boevo.py` and `boevo_sweep.py` hold the algorithm, `run_ctrl.py` / `run_sweep.py` / `nkheight.py` drive the runs, `export_results.py` writes the tables. |
+| `scripts/` | Standalone scripts for the frequency control, the restart-interval sweep and the NK peak-height census. `boevo.py` and `boevo_sweep.py` hold the algorithm, `run_ctrl.py` / `run_sweep.py` / `nkheight.py` drive the runs, `export_results.py` writes the tables. `gp_saturation_diag.py` measures how close the posterior sigma sits to the prior, and the distance to the nearest training sequence in units of the GP length scale, for the ten conditions of Section 4.4. |
 | `results/` | The summary tables behind the numbers reported in the paper. One row per condition, with per-seed columns. |
 
 Notebook names say what they run: `paper2_reset_trigger_diag_v1` counts restart triggers, `paper2_reanchor_nk_peaks_v1` runs the NK landscapes, `paper2_official_patch_reset_v1` runs the patched official code, `paper2_surrogate_rank_accuracy_v1` measures surrogate rank accuracy, and the `paper2_reversal_embedding_v1`–`v10` series runs the GB1 factorial design and the one-hot comparisons. Files named `paper3_trpb_*` and `paper3_phoq_*` are the two generalization landscapes.
@@ -44,10 +44,11 @@ Notebook names say what they run: `paper2_reset_trigger_diag_v1` counts restart 
 | 4.2 TrpB and PhoQ | `gen_reanchor_generalize_trpb_*`, `gen_reanchor_generalize_phoq_*` |
 | 4.3 Table 2, NK landscapes | `gen_reanchor_nk_peaks_N4A20_Kint0-1-2-3_*` |
 | 4.4 Table 3, trigger counts | `gen_reset_trigger_diag_*` |
+| 4.4 sigma saturation against the prior | `gen_gp_saturation_diag_gb1_nkKint0-1-2-3_K100_b800_s5_summary.csv` |
 | 4.3 peak heights of the NK instances | `gen_nk_peak_heights_N4A20_Kint0-3_n50.csv` |
-| 4.5 Table 5, frequency-matched control | `gen_freqmatched_control_gb1esm_b800_n50_K25-100-400_*` |
+| 4.5 Table 4, frequency-matched control | `gen_freqmatched_control_gb1esm_b800_n50_K25-100-400_*` |
 | 4.5 restart-interval sweep | `gen_restart_interval_sweep_gb1esm_b800_n50_K25-100_*` |
-| 4.6 Table 4, three surrogates x two representations | `gen_reanchor_ensemble_*`, `gen_reanchor_rf_*` |
+| 4.6 Table 5, three surrogates x two representations | `gen_reanchor_ensemble_*`, `gen_reanchor_rf_*` |
 | 4.6 noise cap and GP settings | `gen_noise_cap_*`, `gen_gp_tune_*`, `gen_gp_hyperparam_diag_*` |
 | 4.7 local maxima of the three landscapes | `gen_real_landscape_peaks_gb1_trpb_phoq.csv` |
 | Baselines and refinement-step ablation | `gen_faithful_baselines_*`, `gen_boevo_confirm_*`, `gen_localsteps_ablation_*` |
